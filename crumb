@@ -1,0 +1,42 @@
+
+#!/bin/sh
+
+set -eu
+
+if [ "$#" -ne 1 ]; then
+    echo "Usage: $0 <assembly-file>" >&2
+    exit 1
+fi
+
+SOURCE=$1
+
+if [ ! -f "$SOURCE" ]; then
+    echo "Error: file does not exist: $SOURCE" >&2
+    exit 1
+fi
+
+mkdir -p bin
+
+make all >/dev/null
+
+./vasm/asm "$SOURCE" > bin/program.hex
+
+python3 - "bin/program.hex" "bin/program" <<'PY'
+
+import pathlib
+import sys
+
+hex_file = pathlib.Path(sys.argv[1])
+out_file = pathlib.Path(sys.argv[2])
+text = hex_file.read_text().strip()
+if len(text) % 4 != 0:
+    raise SystemExit("Error: assembler output is not aligned to 16-bit instructions")
+try:
+    data = bytes.fromhex(text)
+except ValueError as exc:
+    raise SystemExit(f"Error: invalid assembler output: {exc}")
+out_file.write_bytes(data)
+PY
+
+chmod 755 bin/program
+exec bin/cpu bin/program
