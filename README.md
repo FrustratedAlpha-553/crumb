@@ -2,33 +2,19 @@
 ### 16-bit CPU Emulator (crumb)
 
 A simple 16-bit CPU emulator with its own assembler and build system, built to explore low-level programming and CPU architecture.
-
-Project Structure
-
-.
-├── Makefile
-├── crumb
-├── main.S
-├── bin/
-├── src/
-├── include/
-└── vasm/
-
-Build
-
 All you need is GCC, Make, and Bash.
 
-To assemble and build an assembly program, simply run:
+### To assemble and build an assembly program, simply run:
 
 ./crumb main.S
 
-You can also pass any other ".S" file:
+### You can also pass any other ".S" file:
 
 ./crumb path/to/program.S
 
-The "crumb" script handles the entire build process automatically.
+### The "crumb" script handles the entire build process automatically.
 
-Components
+### Components
 
 - "src/" – CPU emulator source code.
 - "include/" – Header files and shared definitions.
@@ -38,7 +24,7 @@ Components
 - "crumb" – Automated build script.
 - "Makefile" – Build automation.
 
-Requirements
+### Requirements
 
 - GCC
 - GNU Make
